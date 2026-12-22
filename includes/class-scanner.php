@@ -228,6 +228,10 @@ class PHPCC_Scanner {
 
         if (empty($json['files'])) return $result;
 
+        if (is_file($base_path)) {
+            $base_path = dirname($base_path);
+        }
+
         foreach ($json['files'] as $file => $data) {
             if (empty($data['messages'])) continue;
 
