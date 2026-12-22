@@ -36,11 +36,13 @@ class PHPCC_Feature_Detector {
             'enqueue_styles'  => [],
         ];
 
-        if (!is_dir($path)) {
-            return $features;
+        if (is_file($path) && pathinfo($path, PATHINFO_EXTENSION) === 'php') {
+            // A single-file plugin shares its parent directory with unrelated plugins.
+            $files = [$path];
+            $path = dirname($path);
+        } else {
+            $files = $this->get_php_files($path);
         }
-
-        $files = $this->get_php_files($path);
 
         foreach ($files as $file) {
             $content = @file_get_contents($file);
